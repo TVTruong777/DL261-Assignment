@@ -20,8 +20,11 @@ Classification. Implements and fairly compares five architecture families
 ## 1. Installation
 
 ```bash
-git clone [repo url]
-cd [repo folder]
+git clone https://github.com/TVTruong777/DL261-Assignment.git
+cd assignment1
+sudo apt update && sudo apt install python3-venv python3-full -y
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 # or: conda env create -f environment.yml && conda activate dl-a1
 ```
