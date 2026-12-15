@@ -36,11 +36,11 @@ class MLP(nn.Module):
 class ConvNet(nn.Module):
   def __init__(self):
     super().__init__()
-    self.conv = nn.Conv2d(in_channels = 1, out_channels = 32, kernel_size = 3, stride = 1, padding = 1)
-    self.conv_bn = nn.BatchNorm2d(num_features = 32)
-    self.fc1 = nn.Linear(14 * 14 * 32, 7 * 7 * 16)
-    self.bn1 = nn.BatchNorm1d(num_features = 7 * 7 * 16) 
-    self.output = nn.Linear(7 * 7 * 16, 10)
+    self.conv = nn.Conv2d(in_channels = 1, out_channels = 16, kernel_size = 3, stride = 1, padding = 1)
+    self.conv_bn = nn.BatchNorm2d(num_features = 16)
+    self.fc1 = nn.Linear(14 * 14 * 16, 64)
+    self.bn1 = nn.BatchNorm1d(num_features = 64) 
+    self.output = nn.Linear(64, 10)
   def forward(self, x):
     x = self.conv_bn(self.conv(x))
     x = F.relu(x)
