@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Assignment 1 — CO3133 — Group 13</title>
+<title>Assignment 1 — CO3133 — Group 13 (Shallow Learning)</title>
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -20,135 +20,153 @@
 <main>
 
   <header class="hero">
-    <p class="kicker">Assignment 1</p>
-    <h1><span class="ph">Foundations of Deep Learning Pipelines and Architectures</span></h1>
+    <p class="kicker">Assignment 1 · CO3133 · Semester 261</p>
+    <h1>Foundations of Deep Learning Pipelines and Architectures</h1>
     <p class="lede">
-      CO3133 — Deep Learning and Its Applications — Semester 261
+      From Linear Models to Modern Sequence Models: A Comparative Study for Image Classification on Fashion-MNIST
     </p>
   </header>
 
   <section class="block">
-    <h2>Group &amp; instructor</h2>
+    <h2>Group &amp; Instructor</h2>
     <table>
       <tbody>
-        <tr><th>Group</th><td>Group <span class="ph">13</span></td></tr>
-        <tr>
-          <th>Members</th>
-          <td>
-            <span class="ph">Trần Vĩnh Trường</span>,
-            <span class="ph">Trịnh Vũ Thiên Bảo</span>
-          </td>
-        </tr>
+        <tr><th>Group</th><td>Group 13 — Shallow Learning</td></tr>
+        <tr><th>Members</th><td>Trần Vĩnh Trường (2353263), Trịnh Vũ Thiên Bảo (2352112)</td></tr>
         <tr><th>Instructor</th><td>Lê Thành Sách</td></tr>
       </tbody>
     </table>
   </section>
 
   <section class="block">
-    <h2>Problem statement</h2>
-    <p class="ph-block">
-      <strong>Topic:</strong> From Linear Models to Modern Sequence Models: A Comparative Study for
-Image Classification.
+    <h2>Deliverables</h2>
+    <div class="res-list">
+      <a href="https://github.com/TVTruong777/DL261-Assignment" target="_blank" rel="noopener">Source Repository</a>
+      <a href="https://github.com/TVTruong777/DL261-Assignment/blob/main/assignment1.ipynb" target="_blank" rel="noopener">Notebook (assignment1.ipynb)</a>
+      <a href="pymodels.py" target="_blank" rel="noopener">Custom Models Used</a>
+      <a href="utils.py" target="_blank" rel="noopener">Utility Functions (Training, Evaluation, Visualization)</a>
+      <a href="reports/CO3133_Assignment1_FashionMNIST_Report.pdf" target="_blank" rel="noopener">Full Report (PDF)</a>
+      <a href="https://canva.link/0kby2ypwai5afcn" target="_blank" rel="noopener">Presentation Slides</a>
+      <a href="https://youtu.be/Td3NPI_K-9Y" target="_blank" rel="noopener">YouTube Video</a>
+      <a href="https://github.com/TVTruong777/DL261-Assignment/blob/main/AI_USAGE.md" target="_blank" rel="noopener">AI_USAGE.md</a>
+    </div>
+    <p style="margin-top:12px;">
+      <strong>YouTube Title:</strong> CO3133-Semester-261 – Group Shallow Learning – Assignment 1
     </p>
   </section>
 
   <section class="block">
-    <h2>Dataset description and EDA</h2>
-    <p class="ph-block">
-      <strong>Placeholder:</strong> dataset name/source, size, classes/labels, splits
-      (train/val/test), preprocessing steps. Include EDA findings — class balance,
-      sample statistics, example visualizations (insert images under
-      <code>assets/images/</code> and reference them here).
+    <h2>Problem Statement</h2>
+    <p>
+      We build an end-to-end PyTorch image classification pipeline and compare five distinct deep learning architecture families—Linear/Softmax, MLP, CNN, LSTM, and Vision Transformer—on 10-class apparel recognition. Each input is a 28&times;28 grayscale image mapped to 10 raw class logits optimized with <code>nn.CrossEntropyLoss()</code>. The study isolates how input representation and architectural inductive bias govern generalization, parameter efficiency, and GPU latency under an identical split and training protocol.
     </p>
+  </section>
+
+  <section class="block">
+    <h2>Dataset Description &amp; EDA</h2>
+    <ul>
+      <li><strong>Dataset:</strong> Fashion-MNIST (Xiao et al., 2017; MIT License via <code>torchvision.datasets.FashionMNIST</code>) — 70,000 grayscale images across 10 balanced apparel classes.</li>
+      <li><strong>Splits (seed = 67):</strong> 50,000 training (71.43%) / 10,000 validation (14.29%) via <code>random_split</code>, plus 10,000 untouched official test images (14.29%, strictly 1,000 per class).</li>
+      <li><strong>Preprocessing:</strong> Stateless <code>ToTensor()</code> scaling to <code>[0.0, 1.0]</code> (<code>float32</code>); no data augmentation applied so performance gaps purely isolate architectural inductive bias.</li>
+      <li><strong>EDA Finding:</strong> Validation class counts range from 955 (Trouser) to 1,028 (Shirt) around the 1,000 mean; low 28&times;28 grayscale resolution creates severe silhouette overlap among upper-body garments (T-shirt/top, Pullover, Coat, Shirt).</li>
+    </ul>
   </section>
 
   <section class="block">
     <h2>Methodology</h2>
-    <p class="ph-block">
-      <strong>Placeholder:</strong> model architecture(s), key design choices, loss function,
-      training strategy, any diagrams (place under <code>assets/images/</code>).
+    <p>
+      All five architectures were self-implemented from scratch in <code>pymodels.py</code> (no pretrained backbones) and trained/evaluated via shared utilities in <code>utils.py</code>:
+    </p>
+    <ul>
+      <li><strong>LinearModel (7,850 params):</strong> Flattened 784-d vector &rarr; <code>Linear(784, 10)</code>.</li>
+      <li><strong>MLP (3,637,909 params):</strong> Flattened 784-d &rarr; 4 ReLU hidden layers (<code>2500 &rarr; 625 &rarr; 169 &rarr; 36 &rarr; 10</code>).</li>
+      <li><strong>ConvNet (201,738 params):</strong> 2D grid &rarr; <code>Conv2d(1&rarr;16, 3&times;3)</code> + <code>BatchNorm2d</code> + ReLU + <code>MaxPool2d(2&times;2)</code> &rarr; <code>Linear(3136, 64)</code> + <code>BatchNorm1d</code> + ReLU &rarr; <code>Linear(64, 10)</code>.</li>
+      <li><strong>LSTMnet (214,282 params):</strong> Row-wise sequence <code>(28, 28)</code> &rarr; 2-layer <code>LSTM(28, 128)</code> &rarr; final hidden state &rarr; <code>Linear(128, 10)</code>.</li>
+      <li><strong>VisionTransformer (1,691,914 params):</strong> 49 non-overlapping 4&times;4 patches + learnable <code>[CLS]</code> &amp; positional embeddings &rarr; 6-layer, 4-head <code>TransformerEncoder</code> (<code>d=64</code>, <code>d_ff=2048</code>) &rarr; <code>Linear(64, 10)</code>.</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>Experimental Setup</h2>
+    <ul>
+      <li><strong>Hardware:</strong> Google Colab NVIDIA Tesla T4 GPU (CUDA, FP32).</li>
+      <li><strong>Training:</strong> <code>batch_size = 64</code>, max 50 epochs, early stopping (<code>max_patience = 3</code> on validation accuracy), best <code>.pth</code> checkpoint restored before test evaluation.</li>
+      <li><strong>Optimizers:</strong> <code>Adam(lr=1e-3)</code> for Linear, MLP, ConvNet, and LSTMnet; <code>AdamW(lr=1e-4, weight_decay=0.01)</code> for VisionTransformer stability.</li>
+      <li><strong>Timing:</strong> GPU inference timed with <code>time.perf_counter()</code> bracketed by <code>torch.cuda.synchronize()</code>.</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>Results (Official Held-Out Test Set, N = 10,000)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Test Acc</th>
+          <th>Test Macro-F1</th>
+          <th>Val &rarr; Test Gap</th>
+          <th>Parameters</th>
+          <th>Epochs (Best)</th>
+          <th>T4 Train (s)</th>
+          <th>T4 Inf (s)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>LinearModel</td><td>0.8419</td><td>0.8395</td><td>-1.13 pp</td><td>7,850</td><td>10 (ep 6)</td><td>~123</td><td>~0.93</td></tr>
+        <tr><td>MLP</td><td>0.8886</td><td>0.8883</td><td>-0.73 pp</td><td>3,637,909</td><td>14 (ep 10)</td><td>~184</td><td>~0.98</td></tr>
+        <tr><td><strong>ConvNet (Best)</strong></td><td><strong>0.9066</strong></td><td><strong>0.9070</strong></td><td>-0.75 pp</td><td>201,738</td><td>8 (ep 4)</td><td><strong>~106</strong></td><td>~1.02</td></tr>
+        <tr><td>LSTMnet</td><td>0.8955</td><td>0.8956</td><td>-0.90 pp</td><td>214,282</td><td>16 (ep 12)</td><td>~243</td><td>~1.58</td></tr>
+        <tr><td>VisionTransformer</td><td>0.8933</td><td>0.8933</td><td><strong>-0.56 pp</strong></td><td>1,691,914</td><td>27 (ep 23)</td><td>~849</td><td>~2.39</td></tr>
+      </tbody>
+    </table>
+    <p>
+      Full training curves, confusion matrices, per-class F1 heatmaps, and qualitative failure grids are provided in the <a href="reports/assignment1_report.pdf" target="_blank" rel="noopener">Assignment 1 PDF Report</a>.
     </p>
   </section>
 
   <section class="block">
-    <h2>Experimental setup</h2>
-    <p class="ph-block">
-      <strong>Placeholder:</strong> hardware, framework/versions, hyperparameters
-      (learning rate, batch size, epochs, optimizer), data augmentation, and
-      reproducibility notes (seed, environment file, etc.).
+    <h2>Comparison &amp; Discussion</h2>
+    <p>
+      <strong>ConvNet</strong> dominates the benchmark, winning 8 of 10 individual apparel classes and achieving both the highest Test Macro-F1 (0.9070) and the fastest total T4 training time (~106 s across 8 epochs). Only <strong>LinearModel</strong> (7.85K params, ultra-compact footprint) and <strong>ConvNet</strong> (201.7K params, top accuracy) sit on the Accuracy–Capacity Pareto frontier; MLP (18&times; larger), LSTMnet (55% slower inference), and VisionTransformer (8.4&times; larger, 8&times; slower training) are strictly Pareto-dominated by ConvNet. Notably, ViT showed the smallest Val&rarr;Test drop (-0.56 pp) due to AdamW weight decay and dropout, but coarse 4&times;4 patches blurred fine neckline details on <em>Shirt</em> (0.7124 F1).
     </p>
   </section>
 
   <section class="block">
-    <h2>Results</h2>
-    <p class="ph-block">
-      <strong>Placeholder:</strong> quantitative results table (metric name, value, split),
-      training/validation curves, qualitative examples.
+    <h2>Error Analysis</h2>
+    <p>
+      Breaking down all 934 official test errors made by ConvNet (9.34% error rate):
+    </p>
+    <ul>
+      <li><strong>Upper-Body Cluster (64.7% — 604/934):</strong> Mutual confusions among <em>T-shirt/top</em>, <em>Pullover</em>, <em>Coat</em>, and <em>Shirt</em> (led by <em>T-shirt &harr; Shirt</em> at 196 errors) because 28&times;28 grayscale strips collars, buttons, and fabric weight.</li>
+      <li><strong>Dress vs. Apparel (18.2% — 170/934):</strong> Long dresses confused with coats, shirts, and long tops due to similar vertical silhouettes.</li>
+      <li><strong>Footwear Cluster (11.3% — 106/934):</strong> <em>Ankle boot &harr; Sneaker</em> (54) and tall-shaft heeled sandals misclassified as boots as thin straps blur under 2&times;2 pooling.</li>
+      <li><strong>Bag &amp; Miscellaneous (5.7% — 54/934):</strong> Low-contrast bag handles and speckled shoe textures mimicking boxy pouches.</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>Limitations &amp; Conclusion</h2>
+    <p>
+      <strong>Limitations:</strong> Fashion-MNIST's centered, dark-background grayscale silhouettes do not reflect cluttered retail photography; ConvNet uses a single conv block, ViT uses default <code>dim_feedforward=2048</code> without augmentation or pretraining, and experiments ran on a single seed (67).
+    </p>
+    <p>
+      <strong>Conclusion:</strong> Under controlled-scale image classification, architectural inductive bias decisively outweighs raw parameter count. Future work includes multi-stage CNNs, mild horizontal-flip augmentation, compact ViT FFN tuning, multi-seed variance reporting, and CIFAR-10 evaluation.
     </p>
   </section>
 
   <section class="block">
-    <h2>Comparison and discussion</h2>
-    <p class="ph-block">
-      <strong>Placeholder:</strong> compare against baselines / alternative configurations /
-      prior work. Discuss what worked, what didn't, and why.
+    <h2>Reproducibility &amp; Checkpoints</h2>
+    <p>
+      All models (<code>pymodels.py</code>), training/evaluation utilities (<code>utils.py</code>), and experiment orchestration (<code>assignment1.ipynb</code>) are hosted in the <a href="https://github.com/TVTruong777/DL261-Assignment" target="_blank" rel="noopener">GitHub repository</a> with fixed seed (<code>67</code>), saved checkpoints (<code>best_*_model.pth</code>), and reproduction instructions in <code>README.md</code>.
     </p>
   </section>
 
   <section class="block">
-    <h2>Error analysis</h2>
-    <p class="ph-block">
-      <strong>Placeholder:</strong> characterize failure cases with concrete examples
-      (misclassified samples, confusion matrix, qualitative failure patterns) and
-      hypothesize causes.
-    </p>
-  </section>
-
-  <section class="block">
-    <h2>Limitations and conclusion</h2>
-    <p class="ph-block">
-      <strong>Placeholder:</strong> known limitations of the approach/data, and a concise
-      summary of what was achieved and possible next steps.
-    </p>
-  </section>
-
-  <section class="block">
-    <h2>Reproducibility &amp; results traceability</h2>
-    <p class="ph-block">
-      <strong>Placeholder:</strong> confirm the repository README documents install,
-      dataset preparation, train, and evaluate commands; config files; seed settings;
-      dependency versions; and hardware used. State that every main reported result
-      in this page/report is traceable to a config, dataset split, checkpoint,
-      log/experiment ID, and commit/tag — see
-      <a href="#" data-ph="true">[repo]/results/experiment_log.csv</a>.
-      A pre-run notebook without reproduction instructions is not sufficient.
-    </p>
-  </section>
-
-  <section class="block">
-    <h2>Deliverables</h2>
-    <div class="res-list">
-      <a href="#" data-ph="true">[Source-code repository]</a>
-      <a href="#" data-ph="true">[Report]</a>
-      <a href="#" data-ph="true">[Presentation slides]</a>
-      <a href="#" data-ph="true">[YouTube presentation video]</a>
-      <a href="#" data-ph="true">[Checkpoint(s) / reconstruction instructions]</a>
-      <a href="#" data-ph="true">[AI_USAGE.md in repo]</a>
-    </div>
-    <p class="ph-block" style="margin-top:12px;">
-      <strong>LMS submission:</strong> submitted according to course rules on
-      <span class="ph">[date]</span>. (Internal — no public link required.)
-    </p>
-  </section>
-
-  <section class="block">
-    <h2>AI usage disclosure — Assignment 1</h2>
+    <h2>AI Usage Disclosure — Assignment 1</h2>
     <div class="disclosure">
-      <p><span class="ph">[List AI tools used for this assignment specifically]</span></p>
+      <p><strong>Tool used:</strong> Google Gemini.</p>
       <p style="margin-bottom:0;">
-        <span class="ph">[Describe exactly which parts of the work used AI assistance
-        (e.g., code scaffolding, debugging, writing polish) and how outputs were
-        verified by the group]</span>
+        <strong>Purpose &amp; Verification:</strong> Used for concept clarification (LSTM row-sequence tensor shapes, ViT patch embeddings, Macro vs. Weighted F1), debugging PyTorch evaluation utilities, generating summary charts, and structuring the report and slides. All five models were implemented, trained, and evaluated independently on Google Colab T4 GPU; every metric, parameter count, and confusion matrix value was verified directly against notebook outputs and official PyTorch/scikit-learn documentation. Full log in <a href="https://github.com/TVTruong777/DL261-Assignment/blob/main/AI_USAGE.md" target="_blank" rel="noopener">AI_USAGE.md</a>.
       </p>
     </div>
   </section>
