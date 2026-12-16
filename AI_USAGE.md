@@ -1,44 +1,38 @@
-# AI Usage Disclosure — [Assignment N]
+# AI Usage Disclosure Log — CO3133 (Group 13 — Shallow Learning)
 
-CO3133 — Group [GROUP_ID] — Semester 261
+**Course:** Deep Learning and Its Applications (CO3133) — Semester 261  
+**Group:** Group 13 (Shallow Learning) — Trần Vĩnh Trường (2353263), Trịnh Vũ Thiên Bảo (2352112)  
+**Instructor:** Lê Thành Sách
 
-This file is the assignment-specific, repository-level AI usage disclosure.
-It should be consistent with (and can be more detailed than) the disclosures
-on the landing page, the assignment page, and in the report.
+---
 
-## Tools used
+## Assignment 1 — Fashion-MNIST 5-Model Comparative Study
 
-| Tool / model | Version (if known) | Used by (member) |
-|---|---|---|
-| `[e.g., ChatGPT]` | `[e.g., GPT-4o]` | `[member name]` |
-| `[e.g., Claude]` | `[e.g., Sonnet 4.5]` | `[member name]` |
-| `[e.g., GitHub Copilot]` | `[version]` | `[member name]` |
+* **Tool:** Google Gemini
+* **Used by:** Trịnh Vũ Thiên Bảo (2352112)
+* **Time / Stage:** October–December 2026 — Implementation, debugging, and report/slide compilation
+* **Purpose:** Concept clarification (LSTM row-sequence tensor shapes, ViT patch embeddings, Macro vs. Weighted F1), debugging PyTorch evaluation utilities, generating summary charts, and structuring the report, slides, and HTML pages.
+* **Affected Sections / Files:** `pymodels.py`, `utils.py`, `assignment1.ipynb`, `reports/assignment1_report.pdf`, `assignment1.html`, `index.html`
+* **Representative Prompt Summary:** Reviewed tensor shapes for `LSTMnet` and `ViTpreprocess`; debugged evaluation dictionary handling and CUDA timing; compiled official held-out `test_loader` metrics, training curves, and error taxonomy into the CO3133 report format.
+* **How Output Was Edited & Verified:** All five models (`LinearModel`, `MLP`, `ConvNet`, `LSTMnet`, `VisionTransformer`) were implemented, trained, and evaluated independently on a Google Colab NVIDIA T4 GPU (`seed = 67`). Every accuracy, Macro-F1, parameter count, confusion matrix entry, and runtime was cross-checked directly against live notebook outputs and official PyTorch/scikit-learn documentation.
+* **Responsible Member:** Trịnh Vũ Thiên Bảo (2352112)
+* **Verification Sources:** PyTorch official documentation (`torch.nn`, `torch.optim`), `scikit-learn` metrics documentation, CO3133 Course Project Handbook, and direct Colab T4 execution logs.
 
-## What AI was used for
+---
 
-For each item, describe the scope precisely enough that a reader knows what
-was and wasn't AI-assisted.
+## Assignment 2 — GoEmotions 28-Class Multi-Label Emotion Classification
 
-- **Code**: `[e.g., "Boilerplate for the data loader (src/data/loader.py) was
-  scaffolded with Copilot, then reviewed/modified by [member]." or "None."]`
-- **Debugging**: `[e.g., "Used ChatGPT to help diagnose a CUDA OOM error during
-  training."]`
-- **Report / documentation writing**: `[e.g., "Used Claude to help rephrase
-  the methodology section for clarity; all technical content and results are
-  the group's own."]`
-- **Literature / reference search**: `[e.g., "Used ChatGPT to locate candidate
-  related-work papers, which were then read and verified by the group."]`
-- **Data / experiments**: `[e.g., "None — all experiment design, execution,
-  and analysis were done by the group without AI assistance."]`
+* **Tool:** Google Gemini
+* **Used by:** Trịnh Vũ Thiên Bảo (2352112)
+* **Time / Stage:** November–December 2026 — EDA review, Trainer pipeline check, error analysis, and report/slide compilation
+* **Purpose:** Concept clarification (`BCEWithLogitsLoss`, Macro vs. Micro F1 under 165.9× imbalance, sigmoid threshold calibration), reviewing train-only duplicate conflict resolution and emoji demojization logic, generating diagnostic plots, and formatting the report, slides, and HTML page.
+* **Affected Sections / Files:** `assignment2.ipynb`, `reports/assignment2_report.pdf`, `assignment2.html`, `index.html`
+* **Representative Prompt Summary:** Reviewed multi-label deduplication (`group_labels`) and emoji normalization (`emoji.demojize`), analyzed threshold sweep trade-offs (`τ ∈ [0.1, 0.7]`), and compiled official test-set 28-class results into the CO3133 report and presentation slides.
+* **How Output Was Edited & Verified:** All preprocessing, TF-IDF baseline fitting, FP16 fine-tuning (`distilbert-base-cased` and `bert-base-cased`), threshold sweeps, and final official test evaluations were executed independently in Google Colab. Every reported metric, per-class Precision/Recall/F1, token percentile, parameter count, and runtime was verified directly against `assignment2.ipynb` execution logs.
+* **Responsible Member:** Trịnh Vũ Thiên Bảo (2352112)
+* **Verification Sources:** Hugging Face Transformers documentation (`Trainer`, `AutoModelForSequenceClassification`), `scikit-learn` documentation, GoEmotions ACL 2020 paper (Demszky et al.), CO3133 Course Project Handbook, and direct Colab execution logs.
 
-## What was NOT AI-generated
+---
 
-`[State plainly which core components are fully the group's own work — e.g.,
-model architecture decisions, experiment design, result analysis,
-error analysis, conclusions.]`
-
-## Verification statement
-
-`[e.g., "All AI-suggested code was read, tested, and understood before being
-committed. All AI-assisted text was fact-checked and edited by the group.
-The group takes full responsibility for the correctness of this submission."]`
+## Statement of Responsibility
+All AI-assisted suggestions were critically reviewed, edited, and verified by Group 13. No experimental results, datasets, or citations were fabricated, and every member understands and can explain the submitted code, methodology, and findings.
